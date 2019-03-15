@@ -1,0 +1,1 @@
+Crocoddyl: Contact RObot COntrol by Differential DYnamic programming Library
