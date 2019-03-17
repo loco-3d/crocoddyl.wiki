@@ -24,7 +24,7 @@ Note that $`\boldsymbol{\lambda}=\mathbf{g}(\mathbf{x},\mathbf{u})`$ denotes the
 
 Let's start by understanding the concept behind crocoddyl design.
 
-# II. Action models
+## II. Action models
 
 In crocoddyl, **an action model combines dynamics and cost models**. **Each node, in our optimal control problem, is described through an action model**. Every time that we want describe a problem, we need to provide ways of computing the dynamics, cost functions and their derivatives. All these is described inside the action model.
 
@@ -46,7 +46,7 @@ where
  - **Action models lie in the discrete time space**.
  - For debugging and prototyping, we have also implemented NumDiff abstractions. These computations depend only in the defining of the dynamics equation and cost functions. However to asses efficiency, crocoddyl uses **analytical derivatives** computed from Pinocchio.
 
-## Differential and Integrated Action Models
+### Differential and Integrated Action Models
 
 It's often convenient to implement action models in continuous time. In crocoddyl, this continuous-time action models are called *Differential Action Model (DAM)*. And together with predefined *Integrated Action Models (IAM)*, it possible to retrieve the time-discrete action model needed by the solver.
 
