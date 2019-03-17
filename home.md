@@ -53,3 +53,27 @@ It's often convenient to implement action models in continuous time. In crocoddy
 At the moment, we have the following integration rules:
  - simpletic Euler and
  - Runge-Kutte 4.
+
+## II. State and its integrate and difference rules
+
+General speaking, the system's state can lie in a manifold $`M`$ where the state rate of change lies in its tangent space $`T_\mathbf{x}M`$. There are few operators that needs to be defined for different routines inside our solvers:
+
+ - $`\mathbf{x}_{k+1} = integrate(\mathbf{x}_k,\delta\mathbf{x}_k) = \mathbf{x}_k \oplus \delta\mathbf{x}_k`$
+ - $`\delta\mathbf{x}_k = difference(\mathbf{x}_{k+1},\mathbf{x}_k) = \mathbf{x}_{k+1} \ominus \mathbf{x}_k`$
+
+where $`\mathbf{x}\in M`$ and $`\delta\mathbf{x}\in T_\mathbf{x} M`$.
+
+And we also need to defined the Jacobians of these operators with respect to the first and second arguments:
+
+ - $`\frac{\partial \mathbf{x}\oplus\delta\mathbf{x}}{\partial \mathbf{x}}, \frac{\partial \mathbf{x}\oplus\delta\mathbf{x}}{\partial\delta\mathbf{x}} =Jintegrante(\mathbf{x},\delta\mathbf{x})`$
+ - $`\frac{\partial\mathbf{x}_2\ominus\mathbf{x}_2}{\partial \mathbf{x}_1}, \frac{\\partial \mathbf{x}_2\ominus\mathbf{x}_1}{\partial\mathbf{x}_1} =Jdifference(\mathbf{x}_2,\mathbf{x}_1)`$
+
+For instance, a state that lies in the Euclidean space will the typical operators:
+
+ - $`integrate(\mathbf{x},\delta\mathbf{x}) = \mathbf{x} + \delta\mathbf{x}`$
+
+ - $`difference(\mathbf{x}_2,\mathbf{x}_1) = \mathbf{x}_2 - \mathbf{x}_1`$
+
+ - $`Jintegrate(\cdot,\cdot) = Jdifference(\cdot,\cdot) = \mathbf{I}`$
+
+All these functions are encapsulate inside the State class. **For Pinocchio models, we have implemented the StatePinocchio class which can be used for any robot model**.
