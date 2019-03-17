@@ -15,7 +15,7 @@ $`\mathbf{\dot{x}} = \mathbf{f}(\mathbf{x},\mathbf{u}),`$
 $`\mathbf{x}\in\mathcal{X}, \mathbf{u}\in\mathcal{U}, \boldsymbol{\lambda}\in\mathcal{K}.`$
 
 where
- -the state $`\mathbf{x}=(\mathbf{q},\mathbf{v})`$ lies in a manifold, e.g. Lie manifold $`\mathbf{q}\in SE(3)\times \mathbb{R}^{n_j}`$,
+ - the state $`\mathbf{x}=(\mathbf{q},\mathbf{v})`$ lies in a manifold, e.g. Lie manifold $`\mathbf{q}\in SE(3)\times \mathbb{R}^{n_j}`$,
  - the system has underactuacted dynamics, i.e. $`\mathbf{u}=(\mathbf{0},\boldsymbol{\tau})`$,
  - $`\mathcal{X}`$, $`\mathcal{U}`$ are the state and control admissible sets, and
  - $`\mathcal{K}`$ represents the contact constraints.
