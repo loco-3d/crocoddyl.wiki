@@ -26,7 +26,7 @@ Let's start by understanding the concept behind crocoddyl design.
 
 # II. Action models
 
-In crocoddyl, an action model combines dynamics and cost models. Each node, in our optimal control problem, is described through an action model. Every time that we want describe a problem, we need to provide ways of computing the dynamics, cost functions and their derivatives. All these is described inside the action model.
+In crocoddyl, **an action model combines dynamics and cost models**. **Each node, in our optimal control problem, is described through an action model**. Every time that we want describe a problem, we need to provide ways of computing the dynamics, cost functions and their derivatives. All these is described inside the action model.
 
 To understand the mathematical aspects behind an action model, let's first get a locally linearize version of our optimal control problem as:
 
@@ -38,15 +38,9 @@ $`dynamics(\delta\mathbf{x}_{k+1},\delta\mathbf{x}_k,\delta\mathbf{u}_k)=\mathbf
 
 where
 
-$`cost_T(\delta\mathbf{x}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top \\ \mathbf{l_x} & \mathbf{l_{xx}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}`$
-
-$`cost_t(\delta\mathbf{x},\delta\mathbf{u}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top & \mathbf{l_u}^\top\\ \mathbf{l_x} & \mathbf{l_{xx}} & \mathbf{l_{ux}}^\top\\ \mathbf{l_u} & \mathbf{l_{ux}} & \mathbf{l_{uu}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}`$
+$`cost_T(\delta\mathbf{x}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top \\ \mathbf{l_x} & \mathbf{l_{xx}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}`$, &nbsp;&nbsp;&nbsp;&nbsp; $`cost_t(\delta\mathbf{x},\delta\mathbf{u}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top & \mathbf{l_u}^\top\\ \mathbf{l_x} & \mathbf{l_{xx}} & \mathbf{l_{ux}}^\top\\ \mathbf{l_u} & \mathbf{l_{ux}} & \mathbf{l_{uu}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}`$
 
 $`dynamics(\delta\mathbf{x}_{k+1},\delta\mathbf{x}_k,\delta\mathbf{u}_k) = \delta\mathbf{x}_{k+1} - (\mathbf{f_x}\delta\mathbf{x}_k + \mathbf{f_u}\delta\mathbf{u}_k)`$
-
-where an action model defines a time interval of this problem:
-
-$`actions = dynamics + cost`$
 
 ### Important notes:
  - An action model describes the dynamics and cost functions for a node in our optimal control problem.
