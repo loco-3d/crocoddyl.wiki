@@ -43,29 +43,13 @@ where
 
 ### Important notes:
  - An action model describes the dynamics and cost functions for a node in our optimal control problem.
- - Action models lie in the discrete time space.
+ - **Action models lie in the discrete time space**.
  - For debugging and prototyping, we have also implemented NumDiff abstractions. These computations depend only in the defining of the dynamics equation and cost functions. However to asses efficiency, crocoddyl uses **analytical derivatives** computed from Pinocchio.
 
-## II.a Differential and Integrated Action Models
+## Differential and Integrated Action Models
 
-Optimal control solvers require the time-discrete model of cost and dynamics. However, it's often convenient to implement them in continuous time (e.g. to combine with abstract integration rules). In crocoddyl, this continuous-time action models are called "Differential Action Model (DAM)". And together with predefined "Integrated Action Models (IAM)", it possible to retrieve the time-discrete action model.
+It's often convenient to implement action models in continuous time. In crocoddyl, this continuous-time action models are called *Differential Action Model (DAM)*. And together with predefined *Integrated Action Models (IAM)*, it possible to retrieve the time-discrete action model needed by the solver.
 
-At the moment, we have:
- - a simpletic Euler and
- - a Runge-Kutte 4 integration rules.
-
-An optimal control problem can be written from a set of DAMs as:
-
-$`\mathbf{X}^*(\mathbf{x}_0),\mathbf{U}^*(\mathbf{x}_0) = \arg\max_{\mathbf{X},\mathbf{U}} = cost_T(\delta\mathbf{x}_N) + \sum_{k=1}^N \int_{t_k}^{t_k+\Delta t} cost_t(\delta\mathbf{x}_k, \delta\mathbf{u}_k) dt`$
-
-subject to
-
-$`dynamics(\delta\mathbf{x}_{k+1},\delta\mathbf{x}_k,\delta\mathbf{u}_k)=\mathbf{0},`$
-
-where
-
-$`cost_T(\delta\mathbf{x}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top \\ \mathbf{l_x} & \mathbf{l_{xx}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \end{bmatrix}`$
-
-$`cost_t(\delta\mathbf{x},\delta\mathbf{u}) = \frac{1}{2} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}^\top \begin{bmatrix} 0 & \mathbf{l_x}^\top & \mathbf{l_u}^\top\\ \mathbf{l_x} & \mathbf{l_{xx}} & \mathbf{l_{ux}}^\top\\ \mathbf{l_u} & \mathbf{l_{ux}} & \mathbf{l_{uu}} \end{bmatrix} \begin{bmatrix} 1 \\ \delta\mathbf{x} \\ \delta\mathbf{u} \end{bmatrix}`$
-
-$`dynamics(\delta\mathbf{\dot{x}},\delta\mathbf{x},\delta\mathbf{u}) = \delta\mathbf{\dot{x}} - (\mathbf{f_x}\delta\mathbf{x} + \mathbf{f_u}\delta\mathbf{u})`$
+At the moment, we have the following integration rules:
+ - simpletic Euler and
+ - Runge-Kutte 4.
