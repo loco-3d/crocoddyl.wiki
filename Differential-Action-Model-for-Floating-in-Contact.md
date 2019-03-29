@@ -1,0 +1,17 @@
+As you might know, a differential action model describes the systems dynamics and cost function in continuous-time. For multi-contact locomotion, the robot dynamics can be modeled as:
+
+$`\left[\begin{matrix}\mathbf{M} & \mathbf{J}^{\top}_c \\{\mathbf{J}_{c}} & \mathbf{0}\end{matrix}\right]
+  \left[\begin{matrix} \dot{\mathbf{v}} \\ -\boldsymbol{\lambda} \end{matrix}\right]
+  = \left[\begin{matrix} \boldsymbol{\tau}_b \\ -\dot{\mathbf{J}}_c \mathbf{v}\end{matrix}\right]`$
+
+where $`\mathbf{M}`$ is formally the metric tensor over the configuration manifold $`\mathbf{q}`$, $`\begin{bmatrix} \mathbf{J}_{c_1} & \cdots & \mathbf{J}_{c_f}\end{bmatrix}\in\mathbb{R}^{kp\times n}`$ is a stack of $`f`$ contact Jacobians. This equation of motions imposes holonomic constraints (equality constraints) in the predefined contact placements. Note that the holonomic constraint has the form:
+
+$`\mathbf{J}_{c} \dot{\mathbf{v}} + \mathbf{J}^{\top}_c \mathbf{v} = \mathbf{0}`$.
+
+On the other hand, the `DifferentialActionModelFloatingInContact` class uses a cost manager class (called `CostModelSum` which handles a set of defined cost functions. In Crocoddyl, there is a set of predefined cost functions such as:
+ - CoM tracking (`CostModelCoM`).
+ - Frame placement and position tracking (`CostModelFramePlacement` and `CostModelFrameTranslation`).
+ - Frame velocity (or linear velocity) tracking (`CostModelFrameVelocity` or `CostModelFrameVelocityLinear`).
+ - State and control regularization and tracking (`CostModelState` and `CostModelControl`).
+ - Force tracking (`CostModelForce`), among others.
+
