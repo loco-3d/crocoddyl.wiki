@@ -22,3 +22,15 @@ On the other hand, the `DifferentialActionModelFloatingInContact` class uses a c
 *Note*: all these cost models use an activation function. With this, we can impose different cost function such as weighted quadratic ones. A cost model describes a residual vector, instead an activation model describe a function based on a residual.
 
 ## Formulating a DAMFIC 
+For creating an object of DAM for floating in contact systems you just need to pass:
+ 1. The Pinocchio model that describes your robot.
+ 2. The actuation model that describes your robot. For simple floating-system you might use `ActuationModelFreeFloating`.
+ 3. The contact model of this action instant. We'll later describe how to describe a set of contact
+ 4. The cost model of this action instant. You might include one of the above describe cost functions.
+
+```python
+damfic = DifferentialActionModelFloatingInContact(pinocchioModel,
+                                                  actuationModel,
+                                                  contactModel,
+                                                  costModel)
+```
