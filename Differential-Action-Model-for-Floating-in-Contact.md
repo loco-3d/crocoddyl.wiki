@@ -1,3 +1,7 @@
+# Differential Action Model for Floating in Contact Systems (DAMFIC)
+
+## I. Introduction
+
 As you might know, a differential action model describes the systems dynamics and cost function in continuous-time. For multi-contact locomotion, the robot dynamics can be modeled as:
 
 $`\left[\begin{matrix}\mathbf{M} & \mathbf{J}^{\top}_c \\{\mathbf{J}_{c}} & \mathbf{0}\end{matrix}\right]
@@ -15,3 +19,6 @@ On the other hand, the `DifferentialActionModelFloatingInContact` class uses a c
  - State and control regularization and tracking (`CostModelState` and `CostModelControl`).
  - Force tracking (`CostModelForce`), among others.
 
+*Note*: all these cost models use an activation function. With this, we can impose different cost function such as weighted quadratic ones. A cost model describes a residual vector, instead an activation model describe a function based on a residual.
+
+## Formulating a DAMFIC 
