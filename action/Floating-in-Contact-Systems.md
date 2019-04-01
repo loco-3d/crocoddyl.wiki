@@ -63,6 +63,7 @@ contactModel.addContact('contact_name', constrainedContact)
 ```
 
 **For advanced users**
+
 You can defined a PD gains that penalizes deviation in the frame position and its motion. These gains helps to numerically stabilize the dynamics rollout, and it's called Baumgarte's stabilization method. Mathematically the holonomic constraints are modified as:
 
 $` \mathbf{J}_c\dot{\mathbf{v}} + \mathbf{J}_c\mathbf{v} + \alpha(\mathbf{R(q)} \ominus \mathbf{R}_{ref}) + \beta(\mathbf{v})=\mathbf{0}`$
