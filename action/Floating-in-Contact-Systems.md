@@ -75,7 +75,7 @@ and it can be defined by the user as follows:
 
 ```python
 placementRef = # we use Pinocchio SE3, e.g. pinocchio.SE3(ref_rotation, ref_translation)
-baumgarteGains = [alpha, beta] # alpha and beta are floats
+baumgarteGains = [alpha, beta] # alpha and beta are positive floats
 constrainedContact = ContactModel6D(pinocchioModel, # for 3d contacts do ContactModel6D
                                     frameID,
                                     placementRef,
