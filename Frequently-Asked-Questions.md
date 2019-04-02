@@ -15,3 +15,9 @@ Crocoddyl has been designed to be efficient. Creating data structures allow us t
 ### Is the Crocoddyl API compatible with the use of polynomials for the control trajectory?
 
 Yes, it is. Polynomials can be implemented by modifying the integration classes, however, we have only implemented piecewise constant at the moment.
+
+---
+
+### Is the Crocoddyl API compatible with soft contact models?
+
+Yes, it is. You can model soft contact dynamics through a dedicated differential action model. So far, we haven't implemented yet.
