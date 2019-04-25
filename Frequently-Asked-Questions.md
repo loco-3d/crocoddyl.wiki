@@ -1,7 +1,5 @@
-# Frequently Asked Questions (FAQs)
-
 ### Does Crocoddyl depend on Pinocchio?
- 
+
 No, it doesn't; Crocoddyl main core classes are agnostic to any physics engine. However, we have conveniently defined different action and cost models that strictly depend on Pinocchio.
 
 ---
