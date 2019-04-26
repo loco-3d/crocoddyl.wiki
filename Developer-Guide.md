@@ -6,7 +6,7 @@ Despite that Crocoddyl follows the strict code format, you don't need to learn e
 1. configuration your IDE to lint your code automatically (or check it), and
 2. let our linter to adjust your code.
 
-Here we explain how to do the later. 
+Here we explain how to do the later. For this, you can either use the provided docker image, or manually setup your environment by yourself.
 
 ### Direct use of the provided docker image
 
