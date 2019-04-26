@@ -11,7 +11,7 @@ Here we explain how to do the later. For this, you can either use the provided d
 ### Direct use of the provided docker image
 
 ```
-docker run --rm -v $PWD:/app -w /app -it gepetto/linters`
+docker run --rm -v $PWD:/app -w /app -it gepetto/linters
 ```
 
 This will not work if the root user doesn't have the right to go into your current working directory.
