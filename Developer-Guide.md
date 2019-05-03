@@ -30,27 +30,20 @@ sudo apt install clang-format-6.0
 pip install --user flake8, isort, yapf
 ```
 
-Then, you need to install the configuration files in the current working directory (beware of git if doing so) or in a parent directory. Your home might be a good choice:
-
-```bash
-cd ${YOUR_CROCCODDYL_SOURCE_PATH}
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/clang-format .clang-format
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/isort.cfg .isort.cfg
-```
-
-For flake8 & yapf, you need to use the standard configuration directory:
-
-```bash
-cd ~/.config
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/flake8 .flake8
-mkdir yapf
-cd yapf
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/yapf.style style
-```
+**Please note yapf is in a beta version, we tested our system with v0.27.0.**
 
 *Please note that with the following instructions your current code will be updated*
 
 #### 2.1. Formatting your c++ code
+
+For c++ testing through clang-format. We used the configuration file defined in the Gepetto linter. Then, you need to install the configuration files in the current working directory (beware of git if doing so) or in a parent directory. Your home might be a good choice:
+
+```bash
+cd ${YOUR_CROCCODDYL_SOURCE_PATH}
+ln -s ${YOUR_GEPETTO_LINTER_PATH}/clang-format .clang-format
+```
+
+And for formatting your c++ code, you just need to run the follows:
 
 ```bash
 cd ${YOUR_CROCCODDYL_SOURCE_PATH}
