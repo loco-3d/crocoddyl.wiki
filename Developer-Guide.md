@@ -40,7 +40,7 @@ For c++ testing through clang-format. We used the configuration file defined in 
 
 ```bash
 cd ${YOUR_CROCCODDYL_SOURCE_PATH}
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/clang-format .clang-format
+ln -s ${YOUR_GEPETTO_LINTER_PATH}/.clang-format .clang-format
 ```
 
 And for formatting your c++ code, you just need to run the follows:
