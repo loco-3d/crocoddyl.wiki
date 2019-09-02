@@ -52,7 +52,7 @@ It's often convenient to implement action models in continuous time. In crocoddy
 
 At the moment, we have the following integration rules:
  - simpletic Euler and
- - Runge-Kutte 4.
+ - Runge-Kutta 4.
 
 ## II. State and its integrate and difference rules
 
