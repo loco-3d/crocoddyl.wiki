@@ -76,4 +76,4 @@ For instance, a state that lies in the Euclidean space will the typical operator
 
  - $`Jintegrate(\cdot,\cdot) = Jdifference(\cdot,\cdot) = \mathbf{I}`$
 
-All these functions are encapsulate inside the State class. **For Pinocchio models, we have implemented the StatePinocchio class which can be used for any robot model**.
+All these functions are encapsulate inside the State class. **For Pinocchio models, we have implemented the StateMultibody class which can be used for any robot model**.
