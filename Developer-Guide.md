@@ -27,7 +27,7 @@ Before starting with it, you need to clone **Gepetto/linter** repository, i.e.
 ```bash
 git clone git@github.com:Gepetto/linters.git
 sudo apt install clang-format-6.0
-pip install --user flake8, isort, yapf
+pip install --user flake8 isort yapf
 ```
 
 **Please note yapf is in a beta version, we tested our system with v0.27.0.**
