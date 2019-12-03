@@ -1,8 +1,16 @@
-## I. Design pattern
-To be described
+## I. About
+Crocoddyl has been written in C++ for efficiency and uses the  Eigen  library  for  linear  algebra  routines.  It  comes  with Python bindings for easy prototyping. Crocoddyl is currently supported  for  most  Linux  distributions,  with  plans  to  release on Mac OS X and Windows. The project is fully open-source under  the  permissive  BSD-3-Clause  license  and  is  hosted on  GitHub.
+
+## II. Design pattern
+Crocoddyl is designed using virtualization pattern for easy prototyping and yet efficient implementation. Virtualization have shown to be more efficient than static polymorphism through CRTP for system dynamics higher than 1. The real benefits of static polymorphism are in very small system (with dimension less than 6), however virtualization is still competitive.
+
+One of the main design concepts of Crocoddyl is the strict separation between _model_ and _data_.  A model describes a system or procedure, e.g. action, cost, and activation models. Any model has been abstracted to  easily derive new systems in both C++ and Python. By data, we refer to a container that stores computed and intermediate values used during the calculation routine performed by a model. Each model creates its own data, and with this, we avoid any temporary memory allocation produced by algebraic expressions in Eigen. To improve  efficiency, especially in systems with dimension slower than 16, the Eigen members inside a data object can be  defined with fixed dimensions. It allows for efficient use of modern CPU features by using vectorization and  Same Instruction Multiple Data (SIMD) operations.
 
 
-## II. Code Format
+
+
+
+## III. Code Format
 
 Crocoddyl CI also checks code format (for both c++ and Python code) as effort to maximize readability and maintainability. Depending on the language, c++ or Python, we use different format policies which are tested with [Gepetto/linters](https://github.com/gepetto/linters) repository. For c++ code, Crocoddyl uses Google format convention, instead for Python code it follows [flake8 rules](http://flake8.pycqa.org/en/latest/) with a maximum length of 119 characters.
 
