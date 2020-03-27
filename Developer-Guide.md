@@ -38,7 +38,7 @@ sudo apt install clang-format-6.0
 pip install --user flake8 isort yapf
 ```
 
-**Please note yapf is in a beta version, we tested our system with v0.27.0.**
+**Please note yapf is in a beta version, we tested our system with v0.28.0.**
 
 *Please note that with the following instructions your current code will be updated*
 
