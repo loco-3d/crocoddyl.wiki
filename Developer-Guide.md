@@ -23,7 +23,7 @@ Here we explain how to do the later. For this, you can either use the provided d
 ### 1. Direct use of the provided docker image
 
 ```bash
-docker run --rm -v $PWD:/app -w /app -it gepetto/linters
+docker run --rm -v $PWD:/root/src -it gepetto/linters --clang-6
 ```
 
 This will not work if the root user doesn't have the right to go into your current working directory.
@@ -48,7 +48,7 @@ For c++ testing through clang-format. We used the configuration file defined in 
 
 ```bash
 cd ${YOUR_CROCCODDYL_SOURCE_PATH}
-ln -s ${YOUR_GEPETTO_LINTER_PATH}/.clang-format .clang-format
+ln -s ${YOUR_GEPETTO_LINTER_PATH}/.clang-format-6.0 .clang-format
 ```
 
 And for formatting your c++ code, you just need to run the follows:
